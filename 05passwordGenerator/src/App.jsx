@@ -16,15 +16,6 @@ function App() {
 
   //useRef hook
 const passwordRef=useRef(null)
-
-
-
-
-
-
-
-
-
   const passwordGenerator = useCallback(() => {
      // Temporary local variable.
     // Since it isn't state, changing it does NOT re-render React.
@@ -46,6 +37,8 @@ const passwordRef=useRef(null)
   // Here the side effect is generating a new password whenever
   // one of the dependencies changes.
   const copyPasswordToClip=useCallback(()=>{
+    passwordRef.current?.select();
+    passwordRef.current?.setSelectionRange(0,max)
     window.navigator.clipboard.writeText(password)
   },[password])
   useEffect(() => {
